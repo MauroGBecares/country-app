@@ -1,0 +1,20 @@
+<country-search-input placeholder="Buscar por país..."
+(newSearch)="query.set($event)"
+[initialValue]="query()" />
+
+
+
+ <country-list
+ [countries]="countryResource.value() ?? []"
+ [errorMessage]="countryResource.error()?.message"
+ [isEmply]="countryResource.value()?.length === 0"
+ [isLoading]="countryResource.isLoading()"
+ />
+
+<!-- @if(countryResource.error()){
+  <h3>{{ countryResource.error() }}</h3>
+}
+@if (countryResource.hasValue()) {
+  <country-list [countries]="countryResource.value()!"  />
+} -->
+
